@@ -1,0 +1,247 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Alien Nations 2" Width="508" SizeToContent="Height" WindowStyle="None"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize" Background="#111D24"
+        FontFamily="Segoe UI" FontSize="14" Foreground="#EFF4F4" UseLayoutRounding="True">
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Background" Value="#243640"/>
+      <Setter Property="Foreground" Value="#F2F7F9"/>
+      <Setter Property="BorderBrush" Value="#3A505B"/>
+      <Setter Property="Height" Value="36"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Box" CornerRadius="6" Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1">
+              <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="Opacity" Value=".83"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="Box" Property="Opacity" Value=".65"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Box" Property="Opacity" Value=".45"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="White"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="ComboBoxItem">
+      <Setter Property="Foreground" Value="#EFF4F4"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ComboBoxItem">
+            <Border x:Name="Item" Padding="10,6" Background="Transparent">
+              <ContentPresenter/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsSelected" Value="True"><Setter Property="Foreground" Value="#FFD280"/></Trigger>
+              <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Item" Property="Background" Value="#37505A"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="ComboBox">
+      <Setter Property="Height" Value="36"/>
+      <Setter Property="Foreground" Value="#EFF4F4"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ComboBox">
+            <Grid>
+              <ToggleButton x:Name="Pick" Focusable="False" ClickMode="Press" Cursor="Hand"
+                  IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+                <ToggleButton.Template>
+                  <ControlTemplate TargetType="ToggleButton">
+                    <Border Background="#1E303A" BorderBrush="#354C56" BorderThickness="1" CornerRadius="6">
+                      <Path Data="M0,0 L5,5 10,0" Stroke="#A8C3C9" StrokeThickness="1.5" HorizontalAlignment="Right"
+                            VerticalAlignment="Center" Margin="0,0,13,0"/>
+                    </Border>
+                  </ControlTemplate>
+                </ToggleButton.Template>
+              </ToggleButton>
+              <ContentPresenter Content="{TemplateBinding SelectionBoxItem}" VerticalAlignment="Center"
+                                ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                Margin="12,0,30,0" IsHitTestVisible="False"/>
+              <Border x:Name="Outline" CornerRadius="6" BorderThickness="1" IsHitTestVisible="False"/>
+              <Popup x:Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom"
+                     AllowsTransparency="True" Focusable="False">
+                <Border Background="#1E303A" BorderBrush="#55707B" BorderThickness="1" CornerRadius="5"
+                        MinWidth="{TemplateBinding ActualWidth}" Padding="2" MaxHeight="270">
+                  <ScrollViewer VerticalScrollBarVisibility="Auto" CanContentScroll="True">
+                    <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/>
+                  </ScrollViewer>
+                </Border>
+              </Popup>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Outline" Property="BorderBrush" Value="#739AA2"/></Trigger>
+              <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="Outline" Property="BorderBrush" Value="#EFBD72"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".5"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="RadioButton">
+      <Setter Property="Height" Value="37"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Foreground" Value="#BFD0D5"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="Tile" Background="#1E303A" BorderBrush="#354C56" BorderThickness="1" CornerRadius="6">
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Grid Width="14" Height="14" Margin="0,0,9,0">
+                  <Ellipse Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5"/>
+                  <Ellipse x:Name="Dot" Margin="4" Fill="Transparent"/>
+                </Grid>
+                <ContentPresenter/>
+              </StackPanel>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter Property="Foreground" Value="#FFD184"/>
+                <Setter TargetName="Tile" Property="BorderBrush" Value="#CF9F5A"/>
+                <Setter TargetName="Tile" Property="Background" Value="#34312B"/>
+                <Setter TargetName="Dot" Property="Fill" Value="#FFD184"/>
+              </Trigger>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Tile" Property="BorderBrush" Value="#F8D89F"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".42"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="CheckBox">
+      <Setter Property="Foreground" Value="#DBE7EB"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <StackPanel Orientation="Horizontal" Background="Transparent">
+              <Border x:Name="Check" Width="17" Height="17" CornerRadius="4" BorderBrush="#6E8A94" BorderThickness="1">
+                <Path x:Name="Tick" Data="M3,7 L6,10 12,4" StrokeThickness="2"/>
+              </Border>
+              <ContentPresenter Margin="9,0,0,0"/>
+            </StackPanel>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Check" Property="Background" Value="#8ED7C7"/>
+                <Setter TargetName="Check" Property="BorderBrush" Value="#8ED7C7"/>
+                <Setter TargetName="Tick" Property="Stroke" Value="#102A2F"/>
+              </Trigger>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Check" Property="BorderBrush" Value="White"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Caption" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="#B1C6CB"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="Margin" Value="0,12,0,5"/>
+    </Style>
+  </Window.Resources>
+  <Border Background="#111D24" BorderBrush="#435760" BorderThickness="1">
+    <StackPanel x:Name="Layout">
+      <Grid Height="102" x:Name="Header" ClipToBounds="True">
+        <Grid.Background>
+          <LinearGradientBrush StartPoint="0,0" EndPoint="1,.6">
+            <GradientStop Color="#11222C" Offset="0"/>
+            <GradientStop Color="#203C4A" Offset=".51"/>
+            <GradientStop Color="#458085" Offset="1"/>
+          </LinearGradientBrush>
+        </Grid.Background>
+        <Canvas IsHitTestVisible="False" Width="506" HorizontalAlignment="Right">
+          <Ellipse Canvas.Left="340" Canvas.Top="7" Width="87" Height="87">
+            <Ellipse.Fill>
+              <LinearGradientBrush StartPoint="0,0" EndPoint=".2,1">
+                <GradientStop Color="#FFF1BB" Offset="0"/>
+                <GradientStop Color="#EB9460" Offset=".85"/>
+              </LinearGradientBrush>
+            </Ellipse.Fill>
+          </Ellipse>
+          <Path Data="M340,45 C304,63 310,74 378,58 C445,42 473,17 423,26" Stroke="#FFE2A3" StrokeThickness="3"/>
+          <Ellipse Canvas.Left="303" Canvas.Top="24" Width="11" Height="11" Fill="#BCDED4"/>
+          <Path Stroke="#D2E4DA" Data="M243,17h2 M283,37h2 M267,61h2 M323,9h2 M322,45h2 M452,53h2 M460,13h2 M260,31h2 M208,14h2 M174,20h2"/>
+          <Path Fill="#305761" Data="M215,102 L307,68 339,77 386,62 397,68 443,44 459,54 472,51 506,75 506,102Z"/>
+          <Path Fill="#1F3E48" Data="M193,102 L275,75 319,84 353,68 383,83 421,69 435,73 479,48 506,60 506,102Z"/>
+          <Path Fill="#111D24" Data="F1 M0,96 Q163,101 236,94 Q286,78 335,90 Q381,96 435,80 L506,68 506,103 0,103Z
+            M391,91 L396,63 392,59 406,59 402,63 407,90Z M393,58 L399,45 405,58Z
+            M410,89 L413,52 409,46 424,46 421,52 425,88Z M410,45 L416,28 423,45Z
+            M427,87 L430,65 426,60 439,60 436,65 440,85Z M427,59 L432,48 438,59Z
+            M397,86 L398,71 434,69 435,88Z"/>
+          <Path Stroke="#F9C872" StrokeThickness="2" Data="M416,53v6 M399,65v4 M433,66v4"/>
+          <Path Fill="#111D24" Data="F1 M279,91 Q284,75 281,65 L285,65 Q285,79 290,91Z M281,68 Q257,63 272,57 Q274,48 285,53 Q310,56 295,64Z M463,83 L468,48 471,47 474,81Z M469,52 Q449,52 453,43 Q458,39 463,38 Q469,31 477,37 Q502,48 469,52Z"/>
+        </Canvas>
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Left" Margin="24,0,0,4">
+          <TextBlock Text="Alien Nations 2" FontFamily="Georgia" FontSize="29" Foreground="#FFF1D4"/>
+          <TextBlock Text="Ustawienia startowe" FontSize="14" Margin="1,3,0,0" Foreground="#BBDBDB"/>
+        </StackPanel>
+        <Button x:Name="Close" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,8,9,0"
+                Width="28" Height="28" Background="#80101E26" BorderBrush="Transparent" ToolTip="Zamknij" IsCancel="True">
+          <Path Stroke="White" StrokeThickness="1.4" Data="M0,0 L10,10 M0,10 L10,0"/>
+        </Button>
+      </Grid>
+      <StackPanel Margin="24,0,24,21">
+        <TextBlock Text="Instalacja gry" Style="{StaticResource Caption}"/>
+        <DockPanel>
+          <Button x:Name="Browse" DockPanel.Dock="Right" Width="42" Margin="8,0,0,0" ToolTip="Wskaż plik Game.exe">
+            <Path Stroke="#D5E4E6" StrokeThickness="1.5" StrokeLineJoin="Round"
+                  Data="M0,13 L0,0 6,0 8,3 16,3 16,6 M0,13 L3,6 19,6 16,13Z"/>
+          </Button>
+          <ComboBox x:Name="Game" AutomationProperties.Name="Instalacja gry"/>
+        </DockPanel>
+        <TextBlock x:Name="Location" FontSize="12" Foreground="#95B5BF" TextTrimming="CharacterEllipsis" Margin="1,4,0,0"/>
+        <StackPanel x:Name="Options">
+          <TextBlock Text="Renderer" Style="{StaticResource Caption}"/>
+          <UniformGrid Columns="2">
+            <RadioButton x:Name="DX" Content="DirectX 11" Margin="0,0,7,0"/>
+            <RadioButton x:Name="VK" Content="Vulkan" Margin="7,0,0,0"/>
+          </UniformGrid>
+          <UniformGrid Columns="2">
+            <StackPanel Margin="0,0,7,0">
+              <TextBlock Text="Rozdzielczość gry" Style="{StaticResource Caption}"/>
+              <ComboBox x:Name="Resolution" AutomationProperties.Name="Rozdzielczość gry"/>
+              <TextBlock Text="Limit FPS" Style="{StaticResource Caption}"/>
+              <ComboBox x:Name="FpsLimit" AutomationProperties.Name="Limit FPS"/>
+              <TextBlock Text="Pulsowanie zaznaczenia" Style="{StaticResource Caption}"/>
+              <ComboBox x:Name="PulseRate" AutomationProperties.Name="Pulsowanie zaznaczenia"/>
+            </StackPanel>
+            <StackPanel Margin="7,0,0,0">
+              <TextBlock Text="Tryb ekranu" Style="{StaticResource Caption}"/>
+              <ComboBox x:Name="Mode" AutomationProperties.Name="Tryb ekranu"/>
+              <TextBlock Text="Skala interfejsu" Style="{StaticResource Caption}"/>
+              <ComboBox x:Name="HudScale" AutomationProperties.Name="Skala interfejsu"/>
+              <StackPanel Margin="0,10,0,0">
+                <CheckBox x:Name="SmoothFonts" Content="Wygładzaj czcionki" Margin="0,6"/>
+                <CheckBox x:Name="ClipCursor" Content="Trzymaj kursor w grze" Margin="0,4"/>
+              </StackPanel>
+            </StackPanel>
+          </UniformGrid>
+        </StackPanel>
+        <TextBlock x:Name="Error" Visibility="Collapsed" Foreground="#FFBCA1" TextWrapping="Wrap" Margin="0,10,0,0"/>
+        <Border BorderBrush="#2C424C" BorderThickness="0,1,0,0" Margin="0,20,0,0" Padding="0,17,0,0">
+          <DockPanel>
+            <Button x:Name="Launch" DockPanel.Dock="Right" Background="#F0BE74" Foreground="#18212A"
+                    BorderBrush="#FFCF8F" Height="43" Width="188" FontWeight="SemiBold" FontSize="15" IsDefault="True">
+              <StackPanel Orientation="Horizontal">
+                <Path Fill="#18212A" Data="M0,0 L10,6 0,12Z" VerticalAlignment="Center" Margin="0,1,10,0"/>
+                <TextBlock x:Name="LaunchText" Text="Uruchom grę"/>
+              </StackPanel>
+            </Button>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <Border CornerRadius="4" BorderBrush="#4A626C" BorderThickness="1" Padding="6,2">
+                <TextBlock Text="F9" FontSize="12" FontWeight="SemiBold"/>
+              </Border>
+              <TextBlock Text="Ustawienia w grze" FontSize="13" Foreground="#AEC4CA" Margin="8,0,0,0" VerticalAlignment="Center"/>
+            </StackPanel>
+          </DockPanel>
+        </Border>
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</Window>

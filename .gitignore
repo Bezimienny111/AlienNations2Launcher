@@ -1,0 +1,11 @@
+/bin/
+/build/
+.vs/
+*.user
+*.exe
+*.dll
+*.ini
+*.log
+*.ca
+*.bak
+*.pdb
